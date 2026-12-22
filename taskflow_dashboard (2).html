@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskflow — Shared To‑Do Dashboard</title>
+<style>
+:root{--bg:#090d13;--panel:#111923;--panel2:#17222e;--line:#263443;--text:#edf4f8;--muted:#8fa1b2;--green:#58e0a0;--green2:#1eaa73;--red:#ff7185;--amber:#f4c56a;--blue:#7db8ff;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#261018 0,transparent 28%),radial-gradient(circle at 90% 8%,#1c1016 0,transparent 25%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:26px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff596d,#bd1534);display:grid;place-items:center;color:#07140e;font-weight:900;font-size:21px;box-shadow:0 8px 24px #20c78330}.brand h1{font-size:18px;letter-spacing:.13em;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}.top-right{display:flex;align-items:center;gap:10px}.sync{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--amber);border-radius:50%}.pill{border:1px solid var(--line);background:#111923;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.eyebrow{color:#ff536b;font-size:11px;letter-spacing:.18em;font-weight:800}.hero h2{font-size:clamp(27px,4vw,39px);letter-spacing:-.04em;margin:5px 0 3px}.hero p{margin:0;color:var(--muted)}.date-label{color:var(--muted);font-size:13px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat,.panel{background:linear-gradient(145deg,#15191f,#0d1015);border:1px solid #20252d;border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px;letter-spacing:-.04em}.stat span{font-size:11px;color:#ff536b}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:17px}.panel{padding:20px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-head h3{margin:0;font-size:16px}.sub{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:6px;background:#0b0d12;padding:4px;border:1px solid var(--line);border-radius:11px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 11px;border-radius:8px;font-size:12px}.tab.active{background:#3a1720;color:#ff6578}
+.add-form{display:grid;grid-template-columns:1.5fr .8fr .8fr auto;gap:8px;margin-bottom:14px}.field{width:100%;min-width:0;background:#0b0e13;border:1px solid #30343d;border-radius:10px;padding:11px 12px;color:var(--text);outline:none}.field:focus{border-color:#3c9f79;box-shadow:0 0 0 3px #58e0a014}.primary{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(135deg,#ff596d,#d51e3d);color:#fff;font-weight:800}.primary:hover{filter:brightness(1.07)}.filters{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 12px}.filters select{width:auto;padding:8px 10px;font-size:12px}.task-list{display:grid;gap:8px}.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;background:#101318;border:1px solid #292e37;border-radius:12px}.check{appearance:none;width:19px;height:19px;border:1.5px solid #607383;border-radius:6px;display:grid;place-items:center;margin:0;cursor:pointer}.check:checked{background:#e32d49;border-color:#e32d49}.check:checked:after{content:'✓';font-size:14px;color:#04150d;font-weight:900}.task-title{font-weight:650;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:#718392}.task-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:3px;color:var(--muted);font-size:11px}.tag{padding:2px 7px;border-radius:99px;background:#2b1a20;color:#e7a0aa}.tag.high{background:#451722;color:#ff9cab}.tag.medium{background:#38251d;color:#f3cd7b}.tag.low{background:#351923;color:#ff9aa8}.task-actions{display:flex;align-items:center;gap:6px}.owner{font-size:11px;color:var(--blue);background:#17283b;padding:4px 8px;border-radius:99px}.icon-btn{border:1px solid transparent;background:transparent;color:#8496a5;border-radius:8px;padding:6px}.icon-btn:hover{background:#25313d;color:var(--red)}.empty{padding:30px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.empty b{display:block;color:var(--text);margin-bottom:4px}
+.calendar{padding:18px}.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cal-head strong{font-size:15px}.cal-nav{display:flex;gap:5px}.cal-nav button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#101318;color:var(--text)}.days,.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.days{font-size:10px;color:var(--muted);margin-bottom:7px}.day{border:0;background:transparent;color:var(--text);border-radius:9px;aspect-ratio:1;position:relative;font-size:12px}.day:hover{background:#321820}.day.muted{color:#526171}.day.selected{background:#ed304c;color:#fff;font-weight:900}.day.today:not(.selected){outline:1px solid #ff4058}.day.has:after{content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--green)}.day.selected.has:after{background:#07150e}.cal-note{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}.cal-note strong{font-size:12px}.cal-note p{font-size:12px;color:var(--muted);margin:5px 0 0}.people{margin-top:16px}.profile-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #202c37}.profile{display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#3b1721;color:#ff9baa}.avatar.alt{background:#29202a;color:#ffb4bd}.profile small{display:block;color:var(--muted);font-size:11px}.count{font-size:12px;color:var(--muted)}.footer{margin-top:18px;text-align:center;color:#687b8b;font-size:11px}.notice{margin-top:16px;padding:12px 14px;border:1px solid #66502a;background:#26151a;border-radius:12px;color:#e6a5af;font-size:12px}.notice b{color:#ff9aaa}.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:20px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(460px,100%);background:#121c27;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}.modal .field{margin:6px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.secondary{background:#202027;border:1px solid #34343d;color:var(--text);border-radius:10px;padding:9px 13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.app{padding:18px 13px 35px}.top{align-items:flex-start}.sync{display:none}.hero{align-items:flex-start;flex-direction:column}.date-label{text-align:left}.add-form{grid-template-columns:1fr 1fr}.add-form input:first-child{grid-column:1/-1}.add-form button{grid-column:1/-1}.panel{padding:15px}.task{grid-template-columns:20px minmax(0,1fr) auto}.owner{display:none}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">✓</div><div><h1>TASKFLOW</h1><small>SHARED PRODUCTIVITY SPACE</small></div></div>
+ <div class="top-right"><div class="sync"><i class="dot"></i><span id="syncText">Saved on this device</span></div><button class="pill" id="shareBtn">Share / Export</button></div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Make today count.</h2><p>Plan clearly. Focus deeply. Get things done together.</p></div>
+ <div class="date-label" id="todayLabel"></div>
+</section>
+<section class="stats">
+ <div class="stat"><div class="label">TOTAL TASKS</div><strong id="totalStat">0</strong><span>In your workspace</span></div>
+ <div class="stat"><div class="label">COMPLETED</div><strong id="doneStat">0</strong><span>Tasks finished</span></div>
+ <div class="stat"><div class="label">TO DO</div><strong id="todoStat">0</strong><span>Still in progress</span></div>
+ <div class="stat"><div class="label">COMPLETION</div><strong id="rateStat">0%</strong><span>Overall progress</span></div>
+</section>
+<div class="layout">
+ <main class="panel">
+  <div class="panel-head"><div><h3>Task manager</h3><div class="sub">Add, assign and track your work</div></div><div class="tabs"><button class="tab active" data-owner="all">All</button><button class="tab" data-owner="Globee">Globee</button><button class="tab" data-owner="Rolex">Rolex</button></div></div>
+  <form class="add-form" id="taskForm">
+   <input class="field" id="taskInput" placeholder="What needs to get done?" maxlength="100" required>
+   <select class="field" id="taskOwner" aria-label="Assign to"><option value="Globee">Globee</option><option value="Rolex">Rolex</option></select>
+   <input class="field" id="taskDate" type="date" aria-label="Due date" required>
+   <button class="primary" type="submit">＋ Add task</button>
+  </form>
+  <div class="filters"><span class="sub" id="listHeading">All tasks</span><select class="field" id="statusFilter"><option value="all">All statuses</option><option value="active">To do</option><option value="done">Completed</option></select></div>
+  <div class="task-list" id="taskList"></div>
+ </main>
+ <aside>
+  <section class="panel calendar">
+   <div class="cal-head"><strong>Calendar</strong><div class="cal-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+   <div class="sub" id="monthLabel" style="margin-bottom:12px"></div>
+   <div class="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+   <div class="dates" id="calendarGrid"></div>
+   <div class="cal-note"><strong id="selectedLabel">Selected day</strong><p id="calendarSummary">Choose a date to see its tasks.</p></div>
+  </section>
+  <section class="panel people">
+   <div class="panel-head"><div><h3>Workspace members</h3><div class="sub">Two profiles · one task list</div></div></div>
+   <div class="profile-row"><div class="profile"><div class="avatar">G</div><div><b>Globee</b><small>Profile 01</small></div></div><span class="count" id="globeeCount">0 tasks</span></div>
+   <div class="profile-row"><div class="profile"><div class="avatar alt">B</div><div><b>Rolex</b><small>Profile 02</small></div></div><span class="count" id="brotherCount">0 tasks</span></div>
+   <div class="notice"><b>Multi-device note</b><br>This version saves data in this browser. To see the same live task list on two different devices, connect a shared online database (Firebase). The setup needs a Firebase project; local browser storage alone cannot sync between devices.</div>
+  </section>
+ </aside>
+</div>
+<div class="footer">TASKFLOW · Built for focus, consistency and teamwork</div>
+</div>
+<div class="modal-backdrop" id="shareModal"><div class="modal"><h3>Share your workspace data</h3><p>Export a backup file and import it on another device. This is a manual transfer, not live syncing.</p><button class="primary" id="exportBtn" style="width:100%">Download backup (.json)</button><label class="sub" style="display:block;margin-top:16px">Import a backup from another device</label><input class="field" id="importFile" type="file" accept=".json,application/json"><div class="modal-actions"><button class="secondary" id="closeModal">Close</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='taskflow_shared_workspace_v1';
+let tasks=[];
+let activeOwner='all';
+let selectedDate=iso(new Date());
+let viewMonth=new Date();viewMonth.setDate(1);
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function safeLoad(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');tasks=Array.isArray(x)?x.filter(t=>t&&t.id&&t.title):[]}catch{tasks=[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));$('syncText').textContent='Saved on this device';render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function niceDate(s){if(!s)return 'No date';return new Date(s+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function render(){
+ const done=tasks.filter(t=>t.done).length, total=tasks.length;
+ $('totalStat').textContent=total;$('doneStat').textContent=done;$('todoStat').textContent=total-done;$('rateStat').textContent=(total?Math.round(done/total*100):0)+'%';
+ $('globeeCount').textContent=tasks.filter(t=>t.owner==='Globee').length+' tasks';$('brotherCount').textContent=tasks.filter(t=>t.owner==='Rolex').length+' tasks';
+ const filtered=tasks.filter(t=>(activeOwner==='all'||t.owner===activeOwner)&&($('statusFilter').value==='all'||($('statusFilter').value==='done'?t.done:!t.done))).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ $('listHeading').textContent=activeOwner==='all'?'All tasks':activeOwner+"'s tasks";
+ $('taskList').innerHTML=filtered.length?filtered.map(t=>`<article class="task ${t.done?'done':''}"><input class="check" type="checkbox" aria-label="Complete ${esc(t.title)}" data-check="${t.id}" ${t.done?'checked':''}><div><div class="task-title">${esc(t.title)}</div><div class="task-meta"><span>${esc(t.owner)}</span><span>·</span><span>${niceDate(t.date)}</span></div></div><div class="task-actions"><span class="owner">${esc(t.owner)}</span><button class="icon-btn" title="Delete task" aria-label="Delete task" data-delete="${t.id}">✕</button></div></article>`).join(''):`<div class="empty"><b>Nothing here yet</b>Add a task above and it will show up here.</div>`;
+ renderCalendar();
+}
+function renderCalendar(){
+ const y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('monthLabel').textContent=viewMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+ let out='';
+ for(let i=0;i<42;i++){let n=i-offset+1,d,muted=false;if(n<1){d=new Date(y,m-1,prevDays+n);muted=true}else if(n>days){d=new Date(y,m+1,n-days);muted=true}else d=new Date(y,m,n);const key=iso(d),has=tasks.some(t=>t.date===key&&!t.done),today=key===iso(new Date());out+=`<button class="day ${muted?'muted':''} ${key===selectedDate?'selected':''} ${today?'today':''} ${has?'has':''}" data-date="${key}">${d.getDate()}</button>`}
+ $('calendarGrid').innerHTML=out;
+ const onDay=tasks.filter(t=>t.date===selectedDate);$('selectedLabel').textContent=new Date(selectedDate+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('calendarSummary').textContent=onDay.length?onDay.map(t=>`${t.done?'✓':'•'} ${t.title} (${t.owner})`).join(' · '):'No tasks scheduled for this day.';
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('taskInput').value.trim();if(!title)return;tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,owner:$('taskOwner').value,date:$('taskDate').value||iso(new Date()),done:false});$('taskInput').value='';save()});
+$('taskList').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const t=tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;save()}});
+$('taskList').addEventListener('click',e=>{const id=e.target.dataset.delete;if(!id)return;const t=tasks.find(x=>x.id===id);if(t&&confirm(`Delete "${t.title}"?`)){tasks=tasks.filter(x=>x.id!==id);save()}});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{activeOwner=b.dataset.owner;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('statusFilter').addEventListener('change',render);
+$('calendarGrid').addEventListener('click',e=>{const d=e.target.dataset.date;if(d){selectedDate=d;renderCalendar()}});
+$('prevMonth').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()+1);renderCalendar()};
+$('shareBtn').onclick=()=>$('shareModal').classList.add('show');$('closeModal').onclick=()=>$('shareModal').classList.remove('show');$('shareModal').addEventListener('click',e=>{if(e.target===$('shareModal'))$('shareModal').classList.remove('show')});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='taskflow-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(t=>!t.id||!t.title||!['Globee','Rolex'].includes(t.owner)))throw Error();if(confirm('Replace this device’s tasks with the imported backup?')){tasks=data;save();$('shareModal').classList.remove('show');alert('Backup imported.')}}catch{alert('This file does not look like a valid Taskflow backup.')}e.target.value=''});
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('taskDate').value=iso(new Date());safeLoad();render();
+</script>
+</body></html>
